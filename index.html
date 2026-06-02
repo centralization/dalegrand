@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandy Dalegrand | Healthcare Career Readiness Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:    #1a5c52;
+      --teal-light: #2e7a6e;
+      --teal-pale: #d4ebe7;
+      --gold:    #c89b4e;
+      --ivory:   #f9f6f0;
+      --warm-white: #fdfaf5;
+      --charcoal: #1e1e1e;
+      --mid:     #4a4a4a;
+      --light:   #8a8a8a;
+      --border:  #e0d9ce;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(249,246,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600;
+      color: var(--teal); letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--mid);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal); color: #fff !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--teal-light) !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 68px;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8% 8% 8% 9%;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.4rem;
+    }
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: 1.6rem;
+    }
+    .hero-text h1 em {
+      font-style: italic; color: var(--teal);
+    }
+    .hero-tagline {
+      font-size: 1.05rem; color: var(--mid);
+      font-weight: 300; line-height: 1.7;
+      max-width: 440px; margin-bottom: 2.4rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal); color: #fff;
+      padding: 0.85rem 2rem; border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--teal);
+      padding: 0.85rem 2rem;
+      border: 1.5px solid var(--teal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--teal); color: #fff; }
+
+    .hero-visual {
+      background: var(--teal);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 5%;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 300; font-style: italic;
+      color: rgba(255,255,255,0.92); line-height: 1.4;
+      position: relative; z-index: 1;
+      margin-bottom: 1.5rem;
+    }
+    .hero-quote-attr {
+      font-size: 0.78rem; color: rgba(255,255,255,0.55);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      position: relative; z-index: 1;
+    }
+    .hero-lang-badge {
+      position: absolute; top: 2.5rem; right: 2.5rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; padding: 0.5rem 1rem;
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; z-index: 1;
+    }
+
+    /* ── TRUST STRIP ── */
+    #trust {
+      background: var(--teal-pale);
+      border-top: 1px solid #c0ddd9;
+      border-bottom: 1px solid #c0ddd9;
+      padding: 1.6rem 9%;
+      display: flex; align-items: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .trust-label {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); white-space: nowrap;
+    }
+    .trust-items {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+    }
+    .trust-item {
+      font-size: 0.85rem; color: var(--mid);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .trust-item::before {
+      content: '✦'; color: var(--gold); font-size: 0.6rem;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 9%; }
+    .section-eyebrow {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300; line-height: 1.15;
+      color: var(--charcoal); margin-bottom: 1.4rem;
+    }
+    .section-body {
+      font-size: 1.02rem; color: var(--mid);
+      font-weight: 300; line-height: 1.75;
+      max-width: 600px;
+    }
+    .divider {
+      width: 48px; height: 2px;
+      background: var(--gold); margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: start;
+    }
+    .about-left {}
+    .about-right {}
+    .stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 2.5rem;
+    }
+    .stat-cell {
+      background: var(--warm-white);
+      padding: 1.5rem;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300; color: var(--teal);
+      line-height: 1; margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.78rem; color: var(--light);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .edu-block { margin-top: 2rem; }
+    .edu-item {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-item:first-child { border-top: 1px solid var(--border); }
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 600; color: var(--charcoal);
+    }
+    .edu-school {
+      font-size: 0.85rem; color: var(--teal); margin-top: 0.1rem;
+    }
+    .edu-year {
+      font-size: 0.78rem; color: var(--light); margin-top: 0.1rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--ivory); }
+    .services-intro { max-width: 600px; margin-bottom: 4rem; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      padding: 2rem 1.8rem;
+      transition: border-color 0.25s, transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(26,92,82,0.08);
+    }
+    .service-icon {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      color: var(--gold); font-size: 1rem;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600;
+      color: var(--charcoal); margin-bottom: 0.6rem;
+    }
+    .service-desc {
+      font-size: 0.88rem; color: var(--mid);
+      line-height: 1.65; font-weight: 300;
+    }
+
+    /* ── PACKAGES ── */
+    #packages {}
+    .packages-intro { max-width: 600px; margin-bottom: 4rem; }
+    .packages-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .package-card {
+      border: 1px solid var(--border);
+      padding: 2.2rem 2rem;
+      position: relative; overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .package-card.featured {
+      background: var(--teal); border-color: var(--teal);
+    }
+    .package-card.featured .package-name,
+    .package-card.featured .package-desc,
+    .package-card.featured .package-includes li {
+      color: rgba(255,255,255,0.9) !important;
+    }
+    .package-card.featured .package-includes li::before {
+      color: var(--gold) !important;
+    }
+    .package-card.featured .pkg-badge {
+      background: var(--gold); color: var(--charcoal);
+    }
+    .package-card:not(.featured):hover {
+      box-shadow: 0 6px 20px rgba(26,92,82,0.1);
+    }
+    .pkg-badge {
+      display: inline-block;
+      font-size: 0.68rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.25rem 0.6rem;
+      background: var(--teal-pale); color: var(--teal);
+      margin-bottom: 1rem;
+    }
+    .package-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--charcoal); margin-bottom: 0.5rem;
+    }
+    .package-desc {
+      font-size: 0.88rem; color: var(--mid);
+      line-height: 1.6; margin-bottom: 1.4rem; font-weight: 300;
+    }
+    .package-includes { list-style: none; }
+    .package-includes li {
+      font-size: 0.84rem; color: var(--mid);
+      padding: 0.3rem 0; display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .package-includes li::before {
+      content: '→'; color: var(--teal); font-size: 0.75rem; margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ── WHO ── */
+    #who { background: var(--ivory); }
+    .who-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start; margin-top: 3rem;
+    }
+    .who-list { list-style: none; }
+    .who-list li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem; color: var(--mid);
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .who-list li span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0;
+    }
+    .who-callout {
+      background: var(--teal); padding: 2.5rem;
+      color: #fff;
+    }
+    .who-callout-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300; font-style: italic;
+      margin-bottom: 1rem; line-height: 1.3;
+    }
+    .who-callout p {
+      font-size: 0.92rem; line-height: 1.7;
+      color: rgba(255,255,255,0.82); font-weight: 300;
+    }
+    .lang-note {
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.82rem; color: rgba(255,255,255,0.65);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience {}
+    .exp-timeline { margin-top: 3rem; }
+    .exp-item {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 3rem; padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .exp-meta {}
+    .exp-company {
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 0.4rem;
+    }
+    .exp-dates {
+      font-size: 0.78rem; color: var(--light);
+    }
+    .exp-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; color: var(--charcoal);
+      margin-bottom: 0.6rem;
+    }
+    .exp-desc {
+      font-size: 0.9rem; color: var(--mid);
+      line-height: 1.7; font-weight: 300;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--teal);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+    }
+    .contact-left {}
+    .contact-left .section-title { color: #fff; }
+    .contact-left .section-eyebrow { color: var(--gold); }
+    .contact-left p {
+      font-size: 1rem; color: rgba(255,255,255,0.75);
+      line-height: 1.7; font-weight: 300; margin-bottom: 2rem;
+    }
+    .contact-info-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .contact-info-icon {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: rgba(255,255,255,0.6); font-size: 0.85rem;
+    }
+    .contact-info-text {
+      font-size: 0.9rem; color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+    }
+    .contact-info-text strong {
+      display: block; color: #fff;
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 0.1rem;
+    }
+
+    .contact-form {
+      background: var(--warm-white);
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--charcoal); margin-bottom: 1.5rem;
+    }
+    .form-row { margin-bottom: 1.1rem; }
+    .form-row label {
+      display: block; font-size: 0.72rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--mid); margin-bottom: 0.4rem; font-weight: 500;
+    }
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus { border-color: var(--teal); }
+    .form-row textarea { resize: vertical; min-height: 100px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      padding: 2rem 9%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; color: rgba(255,255,255,0.5);
+    }
+    .footer-copy {
+      font-size: 0.78rem; color: rgba(255,255,255,0.3);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-text > * {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .hero-text .hero-eyebrow { animation-delay: 0.1s; }
+    .hero-text h1            { animation-delay: 0.25s; }
+    .hero-text .hero-tagline { animation-delay: 0.4s; }
+    .hero-text .hero-actions { animation-delay: 0.55s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      #about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .packages-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 5%; }
+      nav { padding: 0 5%; }
+      .nav-links { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Sandy Dalegrand</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Consult</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Healthcare Career Readiness Consultant</p>
+    <h1>Prepare with<br><em>confidence.</em><br>Step into<br>opportunity.</h1>
+    <p class="hero-tagline">
+      Sandy Dalegrand helps job seekers and healthcare professionals build stronger resumes, prepare for interviews, and move forward with clarity.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Consultation</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-lang-badge">En · Kreyòl</div>
+    <blockquote class="hero-quote">
+      "Preparation can change a person's future."
+    </blockquote>
+    <p class="hero-quote-attr">Sandy Dalegrand</p>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div id="trust">
+  <span class="trust-label">Currently at</span>
+  <div class="trust-items">
+    <span class="trust-item">Dana-Farber Cancer Institute</span>
+    <span class="trust-item">10+ Years Healthcare Experience</span>
+    <span class="trust-item">BS Health Science Management · SNHU</span>
+    <span class="trust-item">Bilingual: English &amp; Haitian Creole</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <p class="section-eyebrow">About Sandy</p>
+    <h2 class="section-title">Real healthcare experience. Real career guidance.</h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      Sandy Dalegrand is a healthcare career readiness and professional development consultant with experience across clinical research, healthcare recruiting, prior authorization, reimbursement, client care coordination, and administrative operations.
+    </p>
+    <p class="section-body" style="margin-top:1rem;">
+      She currently serves as a Senior Research Data Specialist in GI Oncology Trials at Dana-Farber Cancer Institute, working closely with physicians, nurses, investigators, and clinical teams. Her background in recruiting, candidate screening, hiring, documentation, insurance coordination, and healthcare systems gives her a practical foundation for helping others step into opportunities prepared and polished.
+    </p>
+    <p class="section-body" style="margin-top:1rem;">
+      Sandy is bilingual in English and Haitian Creole, offering career support to clients in both languages.
+    </p>
+
+    <div class="edu-block">
+      <div class="edu-item">
+        <div class="edu-degree">Bachelor of Science, Health Science Management</div>
+        <div class="edu-school">Southern New Hampshire University</div>
+        <div class="edu-year">Completed 2020</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Associate of Science, Allied Healthcare</div>
+        <div class="edu-school">Mount Wachusett Community College</div>
+        <div class="edu-year">Completed 2014</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years in Healthcare</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Healthcare Sectors</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Languages</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">BS</div>
+        <div class="stat-label">Health Science Mgmt</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem; padding:2rem; background:var(--teal-pale); border-left:3px solid var(--teal);">
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; color:var(--teal); line-height:1.6;">
+        "Her background in recruiting, hiring, clinical research, and healthcare operations makes her more than a resume writer — she is a career readiness expert who has seen how healthcare organizations hire from the inside."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <p class="section-eyebrow">Services</p>
+    <h2 class="section-title">How Sandy can help you</h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      Whether you are entering healthcare for the first time, changing careers, or building your business, Sandy offers focused, experience-backed support.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <div class="service-name">Resume Writing &amp; Review</div>
+      <p class="service-desc">Create or improve a professional resume that clearly communicates your skills, experience, and strengths. Includes formatting, professional summary, and skills section.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◉</div>
+      <div class="service-name">Interview Preparation</div>
+      <p class="service-desc">Walk into your interview prepared and confident. Sandy helps clients practice common questions, organize answers, and understand what employers are really looking for.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◇</div>
+      <div class="service-name">Healthcare Career Readiness</div>
+      <p class="service-desc">Specialized support for those entering or growing within healthcare — CNA, LPN, RN, medical assistant, administrative, patient care, and clinical research roles.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◫</div>
+      <div class="service-name">Job Search Strategy</div>
+      <p class="service-desc">Stop applying everywhere and getting nowhere. Sandy helps you create a focused plan, identify the right roles, organize applications, and follow up strategically.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◎</div>
+      <div class="service-name">Bilingual Career Support</div>
+      <p class="service-desc">Full career readiness support in English and Haitian Creole — resumes, interviews, applications, and professional expectations, in the language that works for you.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◬</div>
+      <div class="service-name">Mock Interviews</div>
+      <p class="service-desc">Realistic interview practice with honest feedback. Available as 30 or 60-minute sessions with healthcare-specific and behavioral questions included.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">△</div>
+      <div class="service-name">Career Transition Support</div>
+      <p class="service-desc">Changing industries or returning to work? Sandy helps you identify transferable skills, reposition your resume, and prepare your story for a new direction.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">▽</div>
+      <div class="service-name">Recruiting &amp; Hiring Support</div>
+      <p class="service-desc">For small healthcare businesses. Sandy helps improve candidate screening, interview processes, and hiring workflows for CNA, LPN, RN, and caregiver roles.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">□</div>
+      <div class="service-name">Healthcare Administrative Consulting</div>
+      <p class="service-desc">Workflow, documentation, referral coordination, and administrative process support for small healthcare agencies, home care businesses, and training programs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="packages-intro">
+    <p class="section-eyebrow">Packages</p>
+    <h2 class="section-title">Choose your path forward</h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      Simple packages designed to meet you where you are and move you to where you want to go.
+    </p>
+  </div>
+
+  <div class="packages-grid">
+    <div class="package-card">
+      <span class="pkg-badge">Resume</span>
+      <div class="package-name">Resume Refresh</div>
+      <p class="package-desc">For clients who already have a resume but need it cleaned up, improved, and ready to impress.</p>
+      <ul class="package-includes">
+        <li>Resume review &amp; cleanup</li>
+        <li>Formatting improvement</li>
+        <li>Professional summary rewrite</li>
+        <li>Skills section improvement</li>
+        <li>Basic job search tips</li>
+      </ul>
+    </div>
+
+    <div class="package-card">
+      <span class="pkg-badge">Interview</span>
+      <div class="package-name">Interview Ready</div>
+      <p class="package-desc">For clients who have an interview coming up and want to walk in prepared, polished, and confident.</p>
+      <ul class="package-includes">
+        <li>Mock interview session</li>
+        <li>Common &amp; behavioral questions</li>
+        <li>Answer coaching &amp; feedback</li>
+        <li>Communication &amp; confidence tips</li>
+        <li>Follow-up email guidance</li>
+      </ul>
+    </div>
+
+    <div class="package-card featured">
+      <span class="pkg-badge">Most Popular</span>
+      <div class="package-name">Career Readiness Package</div>
+      <p class="package-desc">The complete preparation experience — resume, interview, job search strategy, and confidence coaching in one package.</p>
+      <ul class="package-includes">
+        <li>Resume support</li>
+        <li>Interview preparation</li>
+        <li>Job search strategy</li>
+        <li>Professional confidence coaching</li>
+        <li>Application organization</li>
+        <li>Follow-up strategy</li>
+      </ul>
+    </div>
+
+    <div class="package-card">
+      <span class="pkg-badge">Healthcare</span>
+      <div class="package-name">Healthcare Career Package</div>
+      <p class="package-desc">Specialized support for clients applying to healthcare roles — built on Sandy's real industry experience.</p>
+      <ul class="package-includes">
+        <li>Healthcare resume support</li>
+        <li>Healthcare interview prep</li>
+        <li>Job title &amp; role guidance</li>
+        <li>Application strategy</li>
+        <li>Workplace expectations coaching</li>
+      </ul>
+    </div>
+
+    <div class="package-card">
+      <span class="pkg-badge">Bilingual</span>
+      <div class="package-name">Bilingual Career Support</div>
+      <p class="package-desc">Complete career support for English and Haitian Creole-speaking clients who need guidance in their language.</p>
+      <ul class="package-includes">
+        <li>Resume support (En / Kreyòl)</li>
+        <li>Interview preparation</li>
+        <li>Application guidance</li>
+        <li>Confidence coaching</li>
+        <li>Job search organization</li>
+      </ul>
+    </div>
+
+    <div class="package-card">
+      <span class="pkg-badge">Business</span>
+      <div class="package-name">Healthcare Business Support</div>
+      <p class="package-desc">For small healthcare agencies, home care businesses, and training programs that need operational and hiring support.</p>
+      <ul class="package-includes">
+        <li>Administrative workflow support</li>
+        <li>Candidate screening help</li>
+        <li>Hiring process setup</li>
+        <li>Documentation organization</li>
+        <li>Training coordination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHO SANDY HELPS -->
+<section id="who">
+  <p class="section-eyebrow">Who Sandy Helps</p>
+  <h2 class="section-title">Built for where you are</h2>
+  <div class="divider"></div>
+  <div class="who-grid">
+    <ul class="who-list">
+      <li><span></span>CNAs, LPNs, and RNs</li>
+      <li><span></span>Medical assistants &amp; patient coordinators</li>
+      <li><span></span>Healthcare administrative workers</li>
+      <li><span></span>Students entering healthcare</li>
+      <li><span></span>Clinical research job seekers</li>
+      <li><span></span>People changing careers into healthcare</li>
+      <li><span></span>People returning to work</li>
+      <li><span></span>Haitian Creole-speaking job seekers</li>
+      <li><span></span>Immigrants navigating the job market</li>
+      <li><span></span>Entry-level professionals</li>
+      <li><span></span>Small home care agencies</li>
+      <li><span></span>Healthcare training programs</li>
+    </ul>
+    <div class="who-callout">
+      <div class="who-callout-title">
+        "Sandy is not just a resume writer. She understands how healthcare organizations hire — because she has been inside those organizations."
+      </div>
+      <p>
+        With experience in clinical research, recruiting, prior authorization, reimbursement, client care, and operations, Sandy brings real industry knowledge to every client she works with.
+      </p>
+      <div class="lang-note">
+        Ses services sont disponibles en anglais et en créole haïtien.<br>
+        Services available in English and Haitian Creole.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-eyebrow">Professional Experience</p>
+  <h2 class="section-title">The background behind the guidance</h2>
+  <div class="divider"></div>
+
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Dana-Farber Cancer Institute</div>
+        <div class="exp-dates">March 2022 – Present · Boston, MA</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Senior Research Data Specialist, GI Oncology Trials</div>
+        <p class="exp-desc">Maintains communication with physicians, nurses, coordinators, and staff for data collection in clinical trials. Enters clinical data into CRIS, reviews data for quality and completeness, and collaborates with principal investigators, sponsors, IS staff, and clinical teams.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Health Drive</div>
+        <div class="exp-dates">May 2019 – July 2020 · Wellesley, MA</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Prior Authorization &amp; Reimbursement Specialist</div>
+        <p class="exp-desc">Communicated with insurance payers, patients' responsible parties, and primary care physicians to attach proper documents to patient records. Managed referrals, prior authorization approvals and denials, and coordinated documentation across insurance companies, specialists, and patients.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Amada Senior Care</div>
+        <div class="exp-dates">April 2017 – May 2019 · Dedham, MA</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Hiring Manager &amp; Client Care Coordinator</div>
+        <p class="exp-desc">Interviewed and screened candidates with RN, LPN, and CNA licenses. Supervised a team of caregivers and nurses, oversaw daily operations, and assisted with community marketing, home care evaluation, and planning with long-term care insurance.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Metro West Healthcare Academy</div>
+        <div class="exp-dates">January 2014 – March 2017 · Framingham, MA</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Healthcare Recruiter</div>
+        <p class="exp-desc">Interviewed staff candidates and students in person and by phone, managed confidential student files, coordinated employee training, handled telephone operations, and followed up with candidates and students throughout the recruiting process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-title" style="color:#fff;">Ready to take the next step?</h2>
+    <div class="divider" style="background:var(--gold);"></div>
+    <p>
+      Whether you are preparing for an interview, improving your resume, navigating a career change, or just figuring out where to start — Sandy is here to help. Book a consultation to get started.
+    </p>
+
+    <div class="contact-info-item">
+      <div class="contact-info-icon">✉</div>
+      <div class="contact-info-text">
+        <strong>Email</strong>
+        sdalegrand@gmail.com
+      </div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-info-icon">✆</div>
+      <div class="contact-info-text">
+        <strong>Phone</strong>
+        (857) 200-2418
+      </div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-info-icon">◈</div>
+      <div class="contact-info-text">
+        <strong>Location</strong>
+        Dedham, Massachusetts
+      </div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-info-icon">◉</div>
+      <div class="contact-info-text">
+        <strong>Languages</strong>
+        English &amp; Haitian Creole
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <form action="https://formspree.io/f/mnjrepqr" method="POST">
+    <input type="hidden" name="_replyto" value="sdalegrand@gmail.com" />
+    <input type="hidden" name="_subject" value="New Consultation Request – Sandy Dalegrand" />
+    <input type="hidden" name="_next" value="https://sandydalegrand.github.io/thankyou.html" />
+    <div class="form-title">Book a Consultation</div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label>First Name</label>
+        <input type="text" placeholder="First name" />
+      </div>
+      <div class="form-row">
+        <label>Last Name</label>
+        <input type="text" placeholder="Last name" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com" />
+    </div>
+
+    <div class="form-row">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="(000) 000-0000" />
+    </div>
+
+    <div class="form-row">
+      <label>Service Interest</label>
+      <select>
+        <option value="" disabled selected>Select a service</option>
+        <option>Resume Writing &amp; Review</option>
+        <option>Interview Preparation</option>
+        <option>Career Readiness Package</option>
+        <option>Healthcare Career Package</option>
+        <option>Bilingual Career Support</option>
+        <option>Job Search Strategy</option>
+        <option>Healthcare Business Support</option>
+        <option>Mock Interview (30 min)</option>
+        <option>Mock Interview (60 min)</option>
+        <option>Not sure yet — let's talk</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Message</label>
+      <textarea placeholder="Tell Sandy a bit about where you are in your career journey and what you need help with..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Send Message &amp; Book Consultation</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Sandy Dalegrand · Healthcare Career Readiness Consultant</span>
+  <span class="footer-copy">© 2025 Sandy Dalegrand · Dedham, Massachusetts · (857) 200-2418</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You | Sandy Dalegrand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:     #1a5c52;
+      --teal-light: #2e7a6e;
+      --teal-pale: #d4ebe7;
+      --gold:     #c89b4e;
+      --ivory:    #f9f6f0;
+      --warm-white: #fdfaf5;
+      --charcoal: #1e1e1e;
+      --mid:      #4a4a4a;
+      --border:   #e0d9ce;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 9%; height: 68px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600;
+      color: var(--teal); text-decoration: none;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 5% 9%;
+    }
+
+    .card {
+      max-width: 560px; width: 100%;
+      text-align: center;
+    }
+
+    .icon-wrap {
+      width: 72px; height: 72px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 2rem;
+      font-size: 1.8rem;
+      color: var(--gold);
+      animation: popIn 0.5s ease forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+      opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 300; line-height: 1.15;
+      color: var(--charcoal); margin-bottom: 1.2rem;
+      opacity: 0; animation: fadeUp 0.6s ease 0.35s forwards;
+    }
+
+    h1 em { font-style: italic; color: var(--teal); }
+
+    p {
+      font-size: 1rem; color: var(--mid);
+      line-height: 1.75; font-weight: 300;
+      margin-bottom: 0.8rem;
+      opacity: 0; animation: fadeUp 0.6s ease 0.5s forwards;
+    }
+
+    .divider {
+      width: 40px; height: 2px;
+      background: var(--gold);
+      margin: 1.8rem auto;
+      opacity: 0; animation: fadeUp 0.6s ease 0.45s forwards;
+    }
+
+    .details-box {
+      background: var(--teal-pale);
+      border: 1px solid #c0ddd9;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      text-align: left;
+      opacity: 0; animation: fadeUp 0.6s ease 0.6s forwards;
+    }
+    .details-box p {
+      font-size: 0.88rem; color: var(--teal);
+      margin-bottom: 0.4rem; opacity: 1; animation: none;
+      display: flex; align-items: flex-start; gap: 0.6rem;
+    }
+    .details-box p::before {
+      content: '✦'; color: var(--gold); font-size: 0.6rem; margin-top: 0.3rem; flex-shrink: 0;
+    }
+
+    .actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 2.5rem;
+      opacity: 0; animation: fadeUp 0.6s ease 0.75s forwards;
+    }
+
+    .btn-primary {
+      background: var(--teal); color: #fff;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--teal-light); }
+
+    .btn-outline {
+      background: transparent; color: var(--teal);
+      padding: 0.85rem 2rem;
+      border: 1.5px solid var(--teal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; display: inline-block;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--teal); color: #fff; }
+
+    /* FOOTER */
+    footer {
+      padding: 1.5rem 9%;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem; color: var(--mid);
+    }
+    .footer-contact {
+      font-size: 0.78rem; color: #aaa;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 5%; }
+      main { padding: 10% 5%; }
+      footer { padding: 1.5rem 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Sandy Dalegrand</a>
+</nav>
+
+<main>
+  <div class="card">
+    <div class="icon-wrap">✓</div>
+    <p class="eyebrow">Message Received</p>
+    <h1>Thank you for<br>reaching <em>out.</em></h1>
+    <div class="divider"></div>
+    <p>
+      Sandy received your message and will be in touch with you shortly. She looks forward to learning more about your goals and how she can help you prepare for your next opportunity.
+    </p>
+
+    <div class="details-box">
+      <p>Expect a response within 1–2 business days</p>
+      <p>Check your inbox for a confirmation email</p>
+      <p>Questions? Reach Sandy directly at (857) 200-2418</p>
+    </div>
+
+    <div class="actions">
+      <a href="index.html" class="btn-primary">Back to Home</a>
+      <a href="index.html#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span class="footer-name">Sandy Dalegrand · Healthcare Career Readiness Consultant</span>
+  <span class="footer-contact">(857) 200-2418 · sdalegrand@gmail.com</span>
+</footer>
+
+</body>
+</html>
